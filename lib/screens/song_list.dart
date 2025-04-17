@@ -52,13 +52,16 @@ class SongList extends StatelessWidget {
               ),
             ),
             children: entry.value.map((song) {
-              final index = categorized[entry.key]!.indexOf(song);
+              final globalIndex = categorized.entries
+                  .takeWhile((e) => e.key != entry.key)
+                  .fold(0, (sum, e) => sum + e.value.length) +
+                  categorized[entry.key]!.indexOf(song);
               return Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                 child: MusicTile(
                   song: song,
-                  onEdit: () => onEditSong(index),
-                  onDelete: () => onDeleteSong(index),
+                  onEdit: () => onEditSong(globalIndex),
+                  onDelete: () => onDeleteSong(globalIndex),
                   onUrlTap: song.url != null ? () => onUrlTap(song.url!) : null,
                 ),
               );

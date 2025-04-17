@@ -123,7 +123,7 @@ Widget build(BuildContext context) {
                 children: [
                   IconButton(
                     icon: Icon(Icons.edit, color: Colors.orange),
-                    onPressed: onEdit,
+                    onPressed: () => onEdit(),
                   ),
                   IconButton(
                     icon: Icon(Icons.delete, color: Colors.red),
