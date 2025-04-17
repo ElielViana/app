@@ -65,7 +65,7 @@ class MusicTile extends StatelessWidget {
               title: Text('Compartilhar no WhatsApp'),
               onTap: () {
                 Navigator.pop(context);
-                _shareSongOnWhatsApp();
+                _shareSongOnWhatsApp(); 
               },
             ),
           ],
